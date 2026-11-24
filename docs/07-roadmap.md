@@ -5,9 +5,15 @@ hard = several weeks. Numbers are stable IDs for discussion, not priorities.
 
 ## Easy
 
-- **#7 Navigation both ways.** Gutter icon / "Show in Room ER" action on `@Entity` and `@DatabaseView` classes
-  that selects the table in the diagram; clicking a column jumps to its field. Room's JSON has a `fieldPath`
-  per column (e.g. `authorId`, `address.street` for `@Embedded`), but the parser does not keep it yet.
+- **#7 Navigation both ways.** Class → table, next to the existing table → class.
+  Decided (2026-11-23):
+  - Table level only, both ways. No column ↔ field navigation, so the parser does not need Room's `fieldPath`.
+  - Entry point: a gutter icon on `@Entity` / `@DatabaseView` classes only. No editor action or context-menu entry.
+  - Kotlin first; Java support may follow later.
+  - Clicking the icon opens the Room ER tool window (opening it if closed) and selects the table.
+  - Table in several databases (e.g. per-variant folders): table → class needs nothing special (same class);
+    class → table always asks the user which database to open.
+  - No icon when the class's table is not in any loaded schema yet (e.g. a new entity before a rebuild).
 - **#4 Schema checks on the diagram.** Flag foreign keys without an index, nullable foreign keys, tables nothing
   links to, suspicious `onDelete` / `onUpdate`. The model already has foreign-key actions, indices and defaults.
 - **#6 "Out of date" banner.** When an `@Entity` file is newer than the schema JSON, show "Schema is out of
