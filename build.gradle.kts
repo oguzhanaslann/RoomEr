@@ -43,6 +43,9 @@ dependencies {
             androidStudio(providers.gradleProperty("androidStudioVersion"))
         }
         bundledPlugin("com.intellij.java")
+        // Lets tests index Kotlin sources (Kotlin entities are seen through light classes). The plugin itself
+        // does not depend on Kotlin at runtime: plugin.xml has no <depends> on it.
+        bundledPlugin("org.jetbrains.kotlin")
         testFramework(TestFrameworkType.Platform)
         pluginVerifier()
     }

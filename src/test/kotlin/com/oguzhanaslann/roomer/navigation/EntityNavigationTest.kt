@@ -125,6 +125,37 @@ class EntityNavigationTest : RoomErPlatformTestCase() {
         assertEquals(listOf("com.acme.Top"), resolve("top_songs", EntityKind.VIEW).classNames())
     }
 
+    fun testResolvesRoom3KotlinEntities() {
+        // Stubs declared in Kotlin, like the real room3-common library.
+        addFile("androidx/room3/Entity.kt", "package androidx.room3\nannotation class Entity(val tableName: String = \"\")")
+        addFile(
+            "androidx/room3/DatabaseView.kt",
+            "package androidx.room3\nannotation class DatabaseView(val value: String = \"\", val viewName: String = \"\")",
+        )
+        val songFile = addFile(
+            "com/acme/Song.kt",
+            "package com.acme\nimport androidx.room3.Entity\n@Entity(tableName = \"songs\")\ndata class Song(val id: Long)",
+        )
+        addFile("com/acme/Album.kt", "package com.acme\nimport androidx.room3.Entity\n@Entity\ndata class Album(val id: Long)")
+        addFile(
+            "com/acme/Track.kt",
+            "package com.acme\nimport androidx.room3.Entity\n@Entity(tableName = Track.TABLE)\n" +
+                "data class Track(val id: Long) { companion object { const val TABLE = \"tracks\" } }",
+        )
+        addFile(
+            "com/acme/Top.kt",
+            "package com.acme\nimport androidx.room3.DatabaseView\n" +
+                "@DatabaseView(value = \"SELECT 1\", viewName = \"top_songs\")\ndata class Top(val id: Long)",
+        )
+
+        val songs = resolve("songs") as NavigationTarget.Classes
+        assertEquals(listOf("com.acme.Song"), songs.classNames())
+        assertEquals("navigates to the .kt declaration, not a light class", songFile, songs.candidates.single().file)
+        assertEquals(listOf("com.acme.Album"), resolve("Album").classNames())
+        assertEquals(listOf("com.acme.Track"), resolve("tracks").classNames())
+        assertEquals(listOf("com.acme.Top"), resolve("top_songs", EntityKind.VIEW).classNames())
+    }
+
     fun testRoom2AndRoom3EntitiesResolveSideBySide() {
         addRoomAnnotations()
         addFile("androidx/room3/Entity.java", "package androidx.room3;\npublic @interface Entity { String tableName() default \"\"; }")
