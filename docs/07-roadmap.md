@@ -69,6 +69,23 @@ hard = several weeks. Numbers are stable IDs for discussion, not priorities.
   UI-free `parser` and `export` modules that posts a Mermaid schema diff on PRs.
   Quick wins anytime: finish the Marketplace listing, add the recorded demo as a README GIF.
 
+  CLI decisions (2026-11-29, from the grilling session; spec in `docs/09-spec-cli.md`):
+  - **v1 = `check` + `export`** only. `diff` and lint are dropped from this feature; IntelliJ IDEA / KMP stays later.
+  - **Distribution:** a runnable fat jar (`roomer-cli-<version>.jar` + `.sha256`) on GitHub Releases. GitHub Action,
+    Gradle plugin and Docker are deferred.
+  - **Same repo, same version** as the plugin; one tag releases both. First release with the CLI: **0.1.0**.
+  - **Modules:** new `:cli` (Clikt) and new UI-free `:discovery` (path rules moved out of the plugin, shared by both).
+    The CLI uses `model`, `parser`, `export`, `discovery`; not `layout` / `render` (Mermaid only, no images).
+  - **Input:** project folder (plugin's rules, latest version), database folder, or a single `.json` (exact file,
+    any version). `check` reads the latest version only.
+  - **Output:** one file per database in `--output DIR` (full name, variant/location added on clashes), or `--stdout`
+    for exactly one database; `--format mmd|md`. Never deletes files.
+  - **Exit codes:** 0 OK, 1 broken schema, 2 usage/input error incl. "no schemas found" (linter convention).
+  - **Java 17** floor for the CLI and shared modules (`-Xjdk-release=17`). No network calls.
+  - **Tests:** discovery move as its own commit, folder-walk tests, in-process command tests, golden/determinism
+    tests, jar-contents check, Java 17 smoke test on ubuntu + windows, plugin regression. README gets a CLI section
+    with a GitHub Actions example.
+
 ## Suggested order
 
 Easy group first (one or two releases), then #1, then #2 on top of it.

@@ -101,6 +101,7 @@ See `01-discovery-notes.md` §3.
 
 ## 6a. Later specifications
 - `08-spec-class-navigation.md`: class → table navigation (gutter icon), FR-43–FR-61, US-25.
+- `09-spec-cli.md`: command-line tool for CI (`check`, `export`), FR-62–FR-83, NFR-14–NFR-20, US-26.
 
 ## 7. Requirement traceability
 Every FR/NFR is covered by at least one user story in `03-user-stories.md`, and every story has acceptance criteria in `04-acceptance-criteria.md`.
