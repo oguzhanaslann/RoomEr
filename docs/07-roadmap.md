@@ -49,6 +49,9 @@ hard = several weeks. Numbers are stable IDs for discussion, not priorities.
 - **#6 "Out of date" banner.** When an `@Entity` file is newer than the schema JSON, show "Schema is out of
   date – Rebuild" with a button.
 - **#9 PNG / SVG export.** Paint the canvas to an image; DBML / PlantUML can follow the Mermaid generator's pattern.
+- **#11 Export part of the diagram.** Copy / save as Mermaid with only the selected table and its neighbours
+  (what focus mode shows) or only the tables matching the search. `MermaidGenerator` takes a `Database`, so it
+  gets a filtered copy. Large diagrams are unreadable on GitHub; PR descriptions usually need 3–5 tables.
 - **#5 Set-up quick fix.** Detect Room in Gradle without `schemaDirectory` and offer to add the `room { }` /
   `room3 { }` block or the KSP argument (`.kts` and Groovy).
 
@@ -85,6 +88,10 @@ hard = several weeks. Numbers are stable IDs for discussion, not priorities.
   - **Tests:** discovery move as its own commit, folder-walk tests, in-process command tests, golden/determinism
     tests, jar-contents check, Java 17 smoke test on ubuntu + windows, plugin regression. README gets a CLI section
     with a GitHub Actions example.
+
+## Ideas, not planned
+
+Raw ideas that are not on the roadmap live in `ideas.md`.
 
 ## Suggested order
 

@@ -190,6 +190,7 @@ published zip. The very first Marketplace upload has to be done by hand on plugi
 | `docs/05-implementation-status.md` | Current status, toolchain, remaining work |
 | `docs/06-learnings.md` | Lessons learned that are not obvious from the code |
 | `docs/07-roadmap.md` | Candidate features and their recorded decisions |
+| `docs/ideas.md` | Ideas noted for later, not on the roadmap |
 | `docs/08-spec-class-navigation.md`, `docs/09-spec-cli.md` | Specifications for upcoming features (class → table navigation, command-line tool) |
 | `docs/notes/*.md` | Per-module handover notes |
 
