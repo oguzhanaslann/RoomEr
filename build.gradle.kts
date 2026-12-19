@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":parser"))
     implementation(project(":layout"))
     implementation(project(":export"))
+    implementation(project(":discovery"))
     implementation(project(":render"))
 
     intellijPlatform {
@@ -211,8 +212,8 @@ fun mainSourcesOf(dir: File): List<Pair<String, String>> =
  */
 val checkUiFreeModules by tasks.registering {
     group = "verification"
-    description = "Fails if the model, parser, layout or export modules reference Swing, AWT or the IntelliJ Platform."
-    val dirs = listOf("model", "parser", "layout", "export").map { rootDir.resolve(it) }
+    description = "Fails if the model, parser, layout, export or discovery modules reference Swing, AWT or the IntelliJ Platform."
+    val dirs = listOf("model", "parser", "layout", "export", "discovery").map { rootDir.resolve(it) }
     inputs.files(dirs.map { it.resolve("src/main") })
     doLast {
         val forbidden = Regex("""^\s*import\s+(javax\.swing|java\.awt|com\.intellij|org\.jetbrains\.intellij)\b""", RegexOption.MULTILINE)
@@ -231,7 +232,7 @@ val checkNoNetworkAccess by tasks.registering {
     group = "verification"
     description = "Fails if a bundled dependency or the plugin's own code is an HTTP client or telemetry library."
     val runtime = configurations.named("runtimeClasspath")
-    val dirs = listOf("model", "parser", "layout", "export", "render").map { rootDir.resolve(it) } + rootDir
+    val dirs = listOf("model", "parser", "layout", "export", "discovery", "render").map { rootDir.resolve(it) } + rootDir
     inputs.files(dirs.map { it.resolve("src/main") })
     doLast {
         val forbiddenArtifacts = Regex(

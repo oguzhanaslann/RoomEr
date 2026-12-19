@@ -21,10 +21,11 @@ sourceSets.test {
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_17
+        freeCompilerArgs.add("-Xjdk-release=17")
     }
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+    options.release = 17
 }

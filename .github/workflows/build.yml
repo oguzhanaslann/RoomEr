@@ -33,3 +33,44 @@ jobs:
           path: |
             **/build/reports/
             build/distributions/
+            cli/build/libs/
+
+  cli-smoke-test:
+    needs: build
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: reports
+          path: artifacts
+
+      - name: Smoke test CLI on Java 17
+        shell: bash
+        run: |
+          jar=$(ls artifacts/cli/build/libs/roomer-cli-*.jar | head -n1)
+          java -jar "$jar" --version
+          java -jar "$jar" check samples/
+          java -jar "$jar" export samples/ --output cli-out
+          ls -la cli-out
+          mkdir -p broken-schema/app/schemas/com.acme.BrokenDb
+          printf '{ invalid json\n' > broken-schema/app/schemas/com.acme.BrokenDb/1.json
+          if java -jar "$jar" check broken-schema; then
+            echo "::error::Expected exit code 1 for broken schema"
+            exit 1
+          else
+            rc=$?
+            if [ "$rc" -ne 1 ]; then
+              echo "::error::Expected exit code 1, got $rc"
+              exit 1
+            fi
+          fi

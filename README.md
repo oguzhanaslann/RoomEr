@@ -118,6 +118,55 @@ Relationship ends: the parent end is *exactly one* when every foreign-key column
 *zero or one*. The child end is *one* when the foreign-key columns are the child's primary key or are covered
 by a unique index, otherwise *many*.
 
+## Command line (CI)
+
+RoomEr also ships as a standalone command-line tool (`roomer-cli-<version>.jar`, Java 17+) for checking Room schema files and exporting Mermaid diagrams in CI without an IDE.
+
+### Download and verify
+
+```sh
+curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar
+curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar.sha256
+sha256sum -c roomer-cli-0.1.0.jar.sha256
+```
+
+### Commands
+
+```sh
+java -jar roomer-cli-0.1.0.jar check  [PATH]...
+java -jar roomer-cli-0.1.0.jar export [PATH]... (--output DIR | --stdout) [--format mmd|md]
+java -jar roomer-cli-0.1.0.jar --version
+java -jar roomer-cli-0.1.0.jar --help
+```
+
+Each `PATH` may be a project folder (recursive search skipping `build`, `node_modules`, `out`, hidden folders, and symlinks), a database folder (latest `<n>.json`), or a single `.json` file. Defaults to `.`.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Success: every selected schema parsed (and, for `export`, was written) |
+| `1` | At least one schema is broken |
+| `2` | Usage or input error (missing path, no schemas found, invalid options, write error) |
+
+### GitHub Actions example
+
+```yaml
+- uses: actions/setup-java@v6
+  with:
+    distribution: temurin
+    java-version: 17
+- name: Check Room schemas
+  run: |
+    curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar
+    curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar.sha256
+    sha256sum -c roomer-cli-0.1.0.jar.sha256
+    java -jar roomer-cli-0.1.0.jar check
+    java -jar roomer-cli-0.1.0.jar export --output build/roomer --format md
+- uses: actions/upload-artifact@v4
+  with:
+    name: room-schema-diagrams
+    path: build/roomer
+```
+
 ## Compatibility
 
 - Android Studio: the latest two stable releases.
@@ -138,7 +187,7 @@ Requires JDK 21 or newer.
 
 `check` also runs two rules from the acceptance criteria:
 
-- `checkUiFreeModules`: `model`, `parser`, `layout` and `export` must not import Swing, AWT or IntelliJ classes.
+- `checkUiFreeModules`: `model`, `parser`, `layout`, `export` and `discovery` must not import Swing, AWT or IntelliJ classes.
 - `checkNoNetworkAccess`: no HTTP client or telemetry library is bundled, and the plugin's code makes no network calls.
 
 By default the build downloads the Android Studio release named in `gradle.properties`. To build against
@@ -156,6 +205,8 @@ platformLocalPath=/Applications/Android Studio.app
 | `parser` | Room JSON → model, typed errors | `model` |
 | `layout` | `LayoutEngine` interface, ELK implementation | – |
 | `export` | Mermaid generator | `model` |
+| `discovery` | Pure schema path matching & grouping | – |
+| `cli` | Standalone command-line tool (`roomer-cli-<version>.jar`) | `model`, `parser`, `export`, `discovery` |
 | `render` | Swing/Java2D canvas | `model`, `layout` |
 | root | Discovery, tool window, navigation, persisted state | all of the above, IntelliJ Platform |
 

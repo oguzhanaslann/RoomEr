@@ -8,6 +8,10 @@ Format: one `## [version] - date` heading per release, `### Added` / `### Change
 
 ## [Unreleased]
 
+### Added
+
+- Standalone command-line tool (`roomer-cli-<version>.jar`, Java 17+) with `check` and `export` commands for CI pipelines (Mermaid `.mmd` and Markdown `.md` output, exit codes `0`/`1`/`2`).
+
 ## [0.0.3] - 2026-11-18
 
 ### Added

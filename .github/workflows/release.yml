@@ -43,7 +43,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Test and check
-        run: ./gradlew check buildPlugin
+        run: ./gradlew check buildPlugin :cli:shadowJar
 
       - name: Plugin verifier
         run: ./gradlew :verifyPlugin
@@ -67,6 +67,9 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           zip="build/distributions/RoomEr-$VERSION.zip"
+          cli_jar="cli/build/libs/roomer-cli-$VERSION.jar"
+          cli_sha="$cli_jar.sha256"
+          (cd cli/build/libs && sha256sum "roomer-cli-$VERSION.jar" > "roomer-cli-$VERSION.jar.sha256")
           # Release notes: this version's section of CHANGELOG.md.
           awk -v v="$VERSION" '
             index($0, "## [" v "]") == 1 { on = 1; next }
@@ -76,7 +79,7 @@ jobs:
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
+            gh release upload "$GITHUB_REF_NAME" "$zip" "$cli_jar" "$cli_sha" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$zip" --title "RoomEr $VERSION" --notes-file notes.md $prerelease
+            gh release create "$GITHUB_REF_NAME" "$zip" "$cli_jar" "$cli_sha" --title "RoomEr $VERSION" --notes-file notes.md $prerelease
           fi

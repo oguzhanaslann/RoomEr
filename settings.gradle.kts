@@ -11,7 +11,9 @@ pluginManagement {
 include(":model")   // schema model, cardinality inference, search
 include(":parser")  // Room JSON -> model
 include(":layout")  // LayoutEngine interface + ELK implementation
-include(":export")  // Mermaid generator
+include(":export")     // Mermaid generator
+include(":discovery")  // Pure schema path matching & grouping
+include(":cli")        // Standalone command-line tool for CI
 
 // Swing canvas. Depends on Swing only, not on the IntelliJ platform.
 include(":render")

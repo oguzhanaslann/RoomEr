@@ -27,6 +27,8 @@ data class DiscoveredDatabase(
     val label: String,
     /** Key for persisted layout state: the database name, disambiguated only when the name is not unique. */
     val stateKey: String,
+    /** Where the database lives relative to the base path (module path and/or build variant). */
+    val location: String = "",
 ) {
     val simpleName: String get() = name.substringAfterLast('.')
 }
@@ -38,6 +40,16 @@ data class DiscoveredDatabase(
 object SchemaPathMatcher {
     const val SCHEMAS_DIR: String = "schemas"
     private const val EXTENSION = ".json"
+
+    /**
+     * Build output is skipped even before the build system has marked it excluded: the Android Gradle
+     * plugin copies schema files into `build/` as test assets, which would otherwise show up as duplicates.
+     */
+    val SKIPPED_DIRECTORIES: Set<String> = setOf("build", "node_modules", "out")
+
+    /** True if a directory created at [path] could contain schema files worth a rescan. */
+    fun isScannableDirectory(path: String): Boolean =
+        normalize(path).split('/').none { it in SKIPPED_DIRECTORIES || (it.startsWith(".") && it.length > 1) }
 
     /** `"12.json"` → 12; anything else (`notanumber.json`, `1.json.bak`, out-of-range numbers) → null. */
     fun versionOf(fileName: String): Int? {
@@ -133,17 +145,18 @@ object SchemaPathMatcher {
             val simpleName = db.name.substringAfterLast('.')
             val sameSimple = bySimpleName.getValue(simpleName)
             val sameName = byName.getValue(db.name)
+            val loc = location(db)
             val label = when {
                 sameSimple.size == 1 -> simpleName
                 sameName.size == 1 -> db.name
                 sameName.map { location(it) }.distinct().size == sameName.size ->
-                    "$simpleName (${location(db)})"
+                    "$simpleName ($loc)"
                 else -> "$simpleName (${relative(db.folder)})"
             }
             val stateKey = when {
                 sameName.size == 1 -> db.name
                 sameName.map { location(it) }.distinct().size == sameName.size ->
-                    "${db.name}@${location(db)}"
+                    "${db.name}@$loc"
                 else -> "${db.name}@${relative(db.folder)}"
             }
             val latest = db.files.last()
@@ -156,6 +169,7 @@ object SchemaPathMatcher {
                 versions = db.files.map { it.version }.distinct(),
                 label = label,
                 stateKey = stateKey,
+                location = loc,
             )
         }.sortedWith(compareBy({ it.label.lowercase() }, { it.folderPath }))
     }

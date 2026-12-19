@@ -102,15 +102,10 @@ class SchemaDiscovery(private val project: Project) {
     }
 
     companion object {
-        /**
-         * Build output is skipped even before the build system has marked it excluded: the Android Gradle
-         * plugin copies schema files into `build/` as test assets, which would otherwise show up as duplicates.
-         */
-        val SKIPPED_DIRECTORIES: Set<String> = setOf("build", "node_modules", "out")
+        val SKIPPED_DIRECTORIES: Set<String> = SchemaPathMatcher.SKIPPED_DIRECTORIES
         private const val MANUAL_FOLDER_DEPTH = 12
 
         /** True if a directory created at [path] could contain schema files worth a rescan. */
-        fun isScannableDirectory(path: String): Boolean =
-            path.split('/').none { it in SKIPPED_DIRECTORIES || (it.startsWith(".") && it.length > 1) }
+        fun isScannableDirectory(path: String): Boolean = SchemaPathMatcher.isScannableDirectory(path)
     }
 }
