@@ -122,6 +122,15 @@ by a unique index, otherwise *many*.
 
 RoomEr also ships as a standalone command-line tool (`roomer-cli-<version>.jar`, Java 17+) for checking Room schema files and exporting Mermaid diagrams in CI without an IDE.
 
+### Install with Homebrew
+
+```sh
+brew install oguzhanaslann/tap/roomer
+roomer --version
+```
+
+The formula lives in [oguzhanaslann/homebrew-tap](https://github.com/oguzhanaslann/homebrew-tap) and installs OpenJDK 17 if needed.
+
 ### Download and verify
 
 ```sh
