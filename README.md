@@ -122,6 +122,10 @@ by a unique index, otherwise *many*.
 
 RoomEr also ships as a standalone command-line tool (`roomer-cli-<version>.jar`, Java 17+) for checking Room schema files and exporting Mermaid diagrams in CI without an IDE.
 
+![roomer CLI demo](docs/media/roomer-cli.gif)
+
+([MP4 version](docs/media/roomer-cli.mp4))
+
 ### Install with Homebrew
 
 ```sh
