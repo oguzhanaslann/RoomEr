@@ -129,33 +129,6 @@ brew install oguzhanaslann/tap/roomer
 roomer --version
 ```
 
-The formula lives in [oguzhanaslann/homebrew-tap](https://github.com/oguzhanaslann/homebrew-tap) and installs OpenJDK 17 if needed.
-
-### Download and verify
-
-```sh
-curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar
-curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar.sha256
-sha256sum -c roomer-cli-0.1.0.jar.sha256
-```
-
-### Commands
-
-```sh
-java -jar roomer-cli-0.1.0.jar check  [PATH]...
-java -jar roomer-cli-0.1.0.jar export [PATH]... (--output DIR | --stdout) [--format mmd|md]
-java -jar roomer-cli-0.1.0.jar --version
-java -jar roomer-cli-0.1.0.jar --help
-```
-
-Each `PATH` may be a project folder (recursive search skipping `build`, `node_modules`, `out`, hidden folders, and symlinks), a database folder (latest `<n>.json`), or a single `.json` file. Defaults to `.`.
-
-| Exit code | Meaning |
-|---|---|
-| `0` | Success: every selected schema parsed (and, for `export`, was written) |
-| `1` | At least one schema is broken |
-| `2` | Usage or input error (missing path, no schemas found, invalid options, write error) |
-
 ### GitHub Actions example
 
 ```yaml
