@@ -129,26 +129,6 @@ brew install oguzhanaslann/tap/roomer
 roomer --version
 ```
 
-### GitHub Actions example
-
-```yaml
-- uses: actions/setup-java@v6
-  with:
-    distribution: temurin
-    java-version: 17
-- name: Check Room schemas
-  run: |
-    curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar
-    curl -fsSLO https://github.com/oguzhanaslann/RoomEr/releases/download/v0.1.0/roomer-cli-0.1.0.jar.sha256
-    sha256sum -c roomer-cli-0.1.0.jar.sha256
-    java -jar roomer-cli-0.1.0.jar check
-    java -jar roomer-cli-0.1.0.jar export --output build/roomer --format md
-- uses: actions/upload-artifact@v4
-  with:
-    name: room-schema-diagrams
-    path: build/roomer
-```
-
 ## Compatibility
 
 - Android Studio: the latest two stable releases.
