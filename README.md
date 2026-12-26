@@ -5,7 +5,9 @@ and shows them as an interactive entity-relationship diagram in the **Room ER** 
 
 ![RoomEr showing a Room database as an ER diagram next to its entity classes](docs/screenshots/01-overview-light.png)
 
-▶ [Watch the 45-second demo](docs/media/roomer-plugin.mp4): install, explore, search, focus mode, go to source and Mermaid export.
+![45-second RoomEr demo: install, explore, search, focus mode, go to source and Mermaid export](docs/media/roomer-plugin.gif)
+
+([MP4 version with sound](docs/media/roomer-plugin.mp4))
 
 ## Features
 
